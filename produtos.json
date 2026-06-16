@@ -1,16 +1,13 @@
-[
-  {
-    "banana": {
-      "preco": 4,
-      "descricao": "branca",
-      "medida": "kg",
-      "quantidade": 50
-    },
-    "leite": {
-      "preco": 4.99,
-      "descricao": "semi-desnatado",
-      "medida": "Litro",
-      "quantidade": 16
-    }
-  }
-]
+[ {
+  "id" : 1,
+  "nome" : "banana",
+  "descricao" : "branca",
+  "preco" : 5.0,
+  "quantidade" : 25
+}, {
+  "id" : 2,
+  "nome" : "frango",
+  "descricao" : "sem osso",
+  "preco" : 16.0,
+  "quantidade" : 25
+} ]
