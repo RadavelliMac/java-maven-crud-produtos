@@ -9,17 +9,21 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Olá. Escolha qual opção deseja realizar no sistema: ");
-        System.out.println("1 - Consultar produto");
-        System.out.println("2 - Cadastrar produto");
-        System.out.println("3 - Excluir produto");
-        System.out.println("4 - Editar produto");
-        System.out.println();
-
         Path path = Path.of("produtos.json");
         ObjectMapper mapper = new ObjectMapper();
 
+        System.out.println("Olá. Escolha qual opção deseja realizar no sistema: ");
+        System.out.println("1 - Consultar todos os produto");
+        System.out.println("2 - Consultar produto por ID");
+        System.out.println("3 - Cadastrar produto");
+        System.out.println("4 - Excluir produto");
+        System.out.println("5 - Editar produto");
+        System.out.println("6 - Sair");
+        System.out.println();
+
+
         int opcao = sc.nextInt();
+
         switch (opcao) {
             case 1:
                 try {
@@ -33,6 +37,28 @@ public class Main {
                 }
                 break;
             case 2:
+                try {
+                    sc.nextLine();
+
+                    System.out.print("Digite o id do produto: ");
+                    int id = sc.nextInt();
+
+                    ArrayList<Produto> listaAtualizada = new ArrayList<>();
+
+                    if (Files.exists(path) && Files.size(path) > 0) {
+                        String conteudoAtual = Files.readString(path);
+                        listaAtualizada = mapper.readValue(conteudoAtual,
+                                new TypeReference<ArrayList<Produto>>() {});
+                    }
+
+                    System.out.println(listaAtualizada.get(--id));
+                }
+                catch (Exception e) {
+                    System.out.println("Não foi possível encontrar produto com este ID");
+                    e.printStackTrace();
+                }
+                break;
+            case 3:
                 try {
                     sc.nextLine();
 
@@ -75,7 +101,7 @@ public class Main {
                 }
                 break;
 
-            case 3:
+            case 4:
                 try {
                     sc.nextLine();
 
@@ -104,7 +130,7 @@ public class Main {
 
 
 
-            case 4:
+            case 5:
                 try {
                     sc.nextLine();
 
