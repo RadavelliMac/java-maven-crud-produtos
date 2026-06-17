@@ -24,8 +24,13 @@ public class Main {
             System.out.println("6 - Sair");
             System.out.println();
 
-
-            int opcao = sc.nextInt();
+            int opcao;
+            try {
+                opcao = sc.nextInt();
+            }
+            catch (Exception e) {
+                throw new Error("Letras não são válidas no menu");
+            }
 
             switch (opcao) {
                 case 1:
@@ -186,6 +191,10 @@ public class Main {
 
                 case 6:
                     System.out.println("Fim do programa");
+                    System.exit(0);
+                    break;
+                default:
+                    System.out.println("Apenas números entre 1 e 6 são permitidos");
                     System.exit(0);
             }
         }
