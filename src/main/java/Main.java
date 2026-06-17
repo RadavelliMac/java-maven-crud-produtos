@@ -60,7 +60,20 @@ public class Main {
                                     });
                         }
 
-                        System.out.println(listaAtualizada.get(--id));
+                        boolean encontrado = false;
+                        for (int i = 0; i < listaAtualizada.size(); i++) {
+                            if (listaAtualizada.get(i).id() == id) {
+                                encontrado = true;
+                                break;
+                            }
+                        }
+
+                        if (encontrado) {
+                            System.out.println(listaAtualizada.get(--id));
+                        } else {
+                            System.out.println("Produto com o ID " + id + " não foi encontrado.");
+                        }
+
                     } catch (Exception e) {
                         System.out.println("Não foi possível encontrar produto com este ID");
                         e.printStackTrace();
@@ -117,7 +130,20 @@ public class Main {
                                     });
                         }
 
-                        listaAtualizada.remove(--id);
+                        boolean encontrado = false;
+                        for (int i = 0; i < listaAtualizada.size(); i++) {
+                            if (listaAtualizada.get(i).id() == id) {
+                                encontrado = true;
+                                break;
+                            }
+                        }
+
+                        if (encontrado) {
+                            listaAtualizada.remove(--id);
+                        } else {
+                            System.out.println("Produto com o ID " + id + " não foi encontrado.");
+                        }
+
 
                         mapper.writerWithDefaultPrettyPrinter()
                                 .writeValue(path.toFile(), listaAtualizada);
