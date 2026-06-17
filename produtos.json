@@ -10,4 +10,16 @@
   "descricao" : "sem osso",
   "preco" : 16.0,
   "quantidade" : 25
+}, {
+  "id" : 3,
+  "nome" : "pao",
+  "descricao" : "fatiado",
+  "preco" : 8.0,
+  "quantidade" : 20
+}, {
+  "id" : 4,
+  "nome" : "carne",
+  "descricao" : "contra-file",
+  "preco" : 40.0,
+  "quantidade" : 20
 } ]
