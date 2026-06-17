@@ -7,10 +7,12 @@ import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
 
+        Scanner sc = new Scanner(System.in);
+        Leitura leitura = new Leitura();
         Path path = Path.of("produtos.json");
         ObjectMapper mapper = new ObjectMapper();
+
 
         while (true) {
 
@@ -47,8 +49,7 @@ public class Main {
                     try {
                         sc.nextLine();
 
-                        System.out.print("Digite o id do produto: ");
-                        int id = sc.nextInt();
+                        int id = leitura.lerInt(sc, "Digite o ID: ");
 
                         ArrayList<Produto> listaAtualizada = new ArrayList<>();
 
@@ -69,17 +70,10 @@ public class Main {
                     try {
                         sc.nextLine();
 
-                        System.out.print("Digite o nome do produto: ");
-                        String nome = sc.nextLine();
-
-                        System.out.print("Digite a descrição do produto: ");
-                        String descricao = sc.nextLine();
-
-                        System.out.print("Digite o preço do produto: ");
-                        double preco = sc.nextDouble();
-
-                        System.out.print("Digite a quantidade do produto: ");
-                        int quantidade = sc.nextInt();
+                        String nome = leitura.lerString(sc, "Digite o nome do produto: ");
+                        String descricao = leitura.lerString(sc, "Digite a descrição do produto: ");
+                        double preco = leitura.lerDouble(sc, "Digite o preço do produto: ");
+                        int quantidade = leitura.lerInt(sc, "Digite a quantidade do produto: ");
 
 
                         ArrayList<Produto> listaAtualizada = new ArrayList<>();
@@ -112,8 +106,7 @@ public class Main {
                     try {
                         sc.nextLine();
 
-                        System.out.print("Digite o id do produto: ");
-                        int id = sc.nextInt();
+                        int id = leitura.lerInt(sc, "Digite o ID: ");
 
                         ArrayList<Produto> listaAtualizada = new ArrayList<>();
 
@@ -139,22 +132,11 @@ public class Main {
                     try {
                         sc.nextLine();
 
-                        System.out.print("Digite o id do produto: ");
-                        int id = sc.nextInt();
-
-                        sc.nextLine();
-
-                        System.out.print("Digite o nome do produto: ");
-                        String nome = sc.nextLine();
-
-                        System.out.print("Digite a descrição do produto: ");
-                        String descricao = sc.nextLine();
-
-                        System.out.print("Digite o preço do produto: ");
-                        double preco = sc.nextDouble();
-
-                        System.out.print("Digite a quantidade do produto: ");
-                        int quantidade = sc.nextInt();
+                        int id = leitura.lerInt(sc, "Digite o ID: ");
+                        String nome = leitura.lerString(sc, "Digite o nome do produto: ");
+                        String descricao = leitura.lerString(sc, "Digite a descrição do produto: ");
+                        double preco = leitura.lerDouble(sc, "Digite o preço do produto: ");
+                        int quantidade = leitura.lerInt(sc, "Digite a quantidade do produto: ");
 
                         ArrayList<Produto> listaAtualizada = new ArrayList<>();
 
